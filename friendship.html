@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9b9e1">
+  <meta name="description" content="먼저 톡하는 애, 작은 걸 기억하는 애. TWIN-LOG 여섯 명 중 나랑 닮은 애를 찾아봐!">
+  <title>TWIN-LOG ♡ 우리끼리 홈페이지</title>
+  <link rel="stylesheet" href="style.css?v=03b64b6">
+  <script src="overall-data.js?v=03b64b6" defer></script>
+  <script src="quiz-data.js?v=03b64b6" defer></script>
+  <script src="script.js?v=03b64b6" defer></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-heart" viewBox="0 0 32 32"><path d="M16 28S3 20 3 10a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 10-13 18-13 18Z" fill="currentColor" stroke="#544461" stroke-width="1.5"/><path d="M7 10c0-3 3-4 5-3" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 32 32"><path d="m16 2 4.4 9 9.8 1.4-7.1 7 1.7 9.8-8.8-4.7-8.8 4.7 1.7-9.8-7.1-7 9.8-1.4Z" fill="currentColor" stroke="#544461" stroke-width="1.5"/><path d="m15 7-3 6-6 1" fill="none" stroke="white" stroke-width="1.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="21" rx="2" fill="currentColor" stroke="#544461" stroke-width="1.5"/><path d="m3 7 13 11L29 7M3 26l10-10m16 10L19 16" fill="none" stroke="#544461" stroke-width="1.5"/><path d="M5 9h6" stroke="white" stroke-width="1.5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 32 32"><path d="M3 7h10l3 4h13v17H3Z" fill="currentColor" stroke="#544461" stroke-width="1.5"/><path d="M3 15h28l-5 13H1Z" fill="currentColor" stroke="#544461" stroke-width="1.5"/><path d="M7 18h18" stroke="white" stroke-width="1.5"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="1" fill="currentColor" stroke="#544461" stroke-width="1.5"/><path d="M7 7h18v17H7Z" fill="#fff9fe" stroke="#544461"/><circle cx="12" cy="12" r="2" fill="#fca5cf"/><path d="m7 22 6-6 4 4 4-7 4 9" fill="#c5baeb" stroke="#544461"/></symbol>
+  </svg>
+  <div class="announcement"><span>✧ welcome to our little world ✧</span><span>six girls, three pairs & a whole lot of us ♡</span></div>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="logo" href="#" onclick="goMain();return false" aria-label="TWIN-LOG 홈"><span>twin</span><span>log<span class="logo-star">✧</span></span><small>our friendship.zip</small></a>
+      <nav class="main-nav" aria-label="메인 메뉴">
+        <a href="#" onclick="goMain();return false"><svg class="nav-icon pink"><use href="#i-heart"/></svg><span>처음으로</span></a>
+        <button onclick="startOverallQuiz()"><svg class="nav-icon yellow"><use href="#i-star"/></svg><span>캐릭터 테스트</span></button>
+        <a href="#album" onclick="goMain(false)"><svg class="nav-icon blue"><use href="#i-photo"/></svg><span>우리 여섯</span></a>
+        <a href="#pair-section" onclick="goMain(false)"><svg class="nav-icon lilac"><use href="#i-folder"/></svg><span>페어 테스트</span></a>
+      </nav>
+      <div class="header-stamp"><span>♡ FRIENDS ONLY ♡</span><small>매일 봐도 할 말 많음</small></div>
+    </header>
+    <div class="browser-bar"><div class="browser-arrows" aria-hidden="true">← <span>→</span></div><div class="address"><span aria-hidden="true">♡</span> twin-log / <span id="page-location">home.html</span><span class="address-lock" aria-hidden="true">✧</span></div><span class="browser-status">online <i></i></span></div>
+    <main>
+      <section id="home" class="screen">
+        <div class="home-layout">
+          <aside class="left-rail" aria-label="바로가기와 메모">
+            <section class="retro-window quick-window"><div class="window-bar lavender"><h2>♡ quick links</h2><span class="window-controls" aria-hidden="true">− □ ×</span></div><nav class="quick-links" aria-label="바로가기"><button onclick="startOverallQuiz()"><span>☆</span> 나랑 닮은 애 <span>›</span></button><a href="#album"><span>♡</span> 우리 여섯 <span>›</span></a><a href="#pair-section"><span>✉</span> 둘 중 나는? <span>›</span></a></nav></section>
+            <div class="sticky-note"><span class="tape" aria-hidden="true"></span><p class="note-title">don't forget!</p><p>♡ 답장 밀리지 않기<br>♡ 예쁜 거 보면 공유<br>♡ 다음 약속 잡기</p><span class="note-doodle" aria-hidden="true">xoxo</span></div>
+            <div class="friend-badge"><svg aria-hidden="true"><use href="#i-heart"/></svg><span>besties<br><strong>since day 1</strong></span></div>
+          </aside>
+          <div class="home-center">
+            <section class="hero">
+              <div class="hero-copy"><div class="tiny-label"><span>★</span> NEW! CHARACTER TEST</div><h1 tabindex="-1">우리 중에<br><span>너는 누구?</span><span class="heading-sparkle" aria-hidden="true">✧</span></h1><p class="hero-description">먼저 톡하는 애, 작은 걸 기억하는 애.<br>여섯 명 중에 나랑 닮은 애가 있다면?</p><button class="primary hero-cta" onclick="startOverallQuiz()">나랑 닮은 애 찾기 <span aria-hidden="true">↗</span></button><p class="hero-meta">6문항 · 약 2분 <span>친구랑 같이 해 봐 ♡</span></p></div>
+              <div class="hero-collage"><span class="sticker silver-star" aria-hidden="true">✦</span><div class="retro-window hero-photo-window"><div class="window-bar blue-bar"><span>our_six.jpg</span><span class="window-controls" aria-hidden="true">− □ ×</span></div><div class="photo-placeholder group-placeholder" role="img" aria-label="여섯 명 단체 사진 자리"><span class="photo-mark" aria-hidden="true">♡</span><span class="photo-label">(여섯 명 단체 사진이 들어갈 예정)</span><span class="photo-corner">TWIN-LOG / 01</span></div><div class="photo-caption">같이 있으면 더 우리답지 ♡</div></div><span class="sticker heart-sticker" aria-hidden="true">♡</span><span class="collage-caption">me + you = ♡</span></div>
+            </section>
+            <div class="friendship-banner"><span class="checker" aria-hidden="true"></span><span>not the same, <strong>still my favorite.</strong> <span aria-hidden="true">♡</span></span><span class="checker" aria-hidden="true"></span></div>
+          </div>
+          <aside class="right-rail" aria-label="친구 소식">
+            <section class="retro-window message-window"><div class="window-bar pink-bar"><h2>new message!</h2><span class="window-controls" aria-hidden="true">− □ ×</span></div><div class="message-body"><svg class="message-heart" aria-hidden="true"><use href="#i-heart"/></svg><p><strong>“너 결과 뭐 나왔어?”</strong><span>아직 안 했으면 지금 해 봐.</span></p><button class="small-button" onclick="startOverallQuiz()">확인하러 가기 ♡</button></div></section>
+            <section class="retro-window playlist-window"><div class="window-bar lavender"><h2>our playlist ♫</h2><span class="window-controls" aria-hidden="true">− □ ×</span></div><div class="playlist-body"><div class="cd-disc" aria-hidden="true"><span></span></div><p class="mixtape-title">songs for the group chat</p><ol class="track-list"><li><span>01. 만나면 할 얘기</span><span>♡</span></li><li><span>02. 집 가는 길</span><span>♡</span></li><li><span>03. 다음에 또 봐</span><span>♡</span></li></ol><span class="playlist-foot">우리끼리 만든 가상의 플레이리스트</span></div></section>
+          </aside>
+        </div>
+        <section id="album" class="retro-window album-window"><div class="window-bar pink-bar"><h2>♡ our friends / 우리 여섯</h2><span class="window-controls" aria-hidden="true">− □ ×</span></div><div class="album-heading"><p>이름부터 외워 둬 ♡</p><span>6 friends, 3 pairs</span></div><div class="character-album" id="character-album"></div><p class="album-foot">사진은 곧 채워질 예정! <span>p.s. 네 친구랑 닮은 애도 있어?</span></p></section>
+        <section class="pairs-section" id="pair-section"><div class="section-heading"><div><p class="tiny-label">BONUS STAGE ✧ PAIR TEST</p><h2>둘이 있으면 이런 사이</h2></div><p>연락할 때, 여행 갈 때, 취향이 갈릴 때.<br>둘 중 어느 쪽이 더 나 같아?</p></div><div class="pair-grid" id="pair-grid"></div></section>
+        <div class="bottom-note"><svg aria-hidden="true"><use href="#i-mail"/></svg><p>결과 나왔어?<br><strong>그럼 이제 친구 차례 ♡</strong></p><button class="small-button" id="copy-link" onclick="copySiteLink()">링크 복사하기 ↗</button><span id="copy-status" role="status"></span></div>
+      </section>
+      <section id="quiz" class="screen quiz-screen" hidden data-pair="A"><div class="retro-window quiz-window"><div class="window-bar pink-bar"><span>♡ which_friend_are_you.exe</span><span class="window-controls" aria-hidden="true">− □ ×</span></div><div class="quiz-inner"><div class="quiz-top"><button class="text-button" onclick="goMain()">← 처음으로</button><span class="eyebrow" id="q-label"></span></div><div class="progress-track"><div id="progress"></div></div><div class="question-body"><p class="question-note">딱 너 같은 답 하나만 골라 줘 ♡</p><h2 id="q-text" tabindex="-1"></h2><p id="q-hint"></p><div id="answers"></div><button id="previous" class="text-button" onclick="previous()">← 이전 질문</button></div></div><div class="window-status"><span>TWIN-LOG TEST</span><span>내 얘기라고 생각하고!</span></div></div></section>
+      <section id="result" class="screen result-screen" hidden data-pair="A"><div class="retro-window result-window"><div class="window-bar lavender"><span>♡ your_result.txt</span><span class="window-controls" aria-hidden="true">− □ ×</span></div><div class="result-card"><p class="eyebrow" id="result-pair"></p><div class="result-emblem" id="result-icon"></div><p class="resemblance">이 캐릭터와 닮은 정도 <strong id="result-percent"></strong></p><h2 id="result-title" tabindex="-1"></h2><p id="result-desc"></p><div class="partner" id="partner"></div><p class="result-note">%는 캐릭터와 얼마나 닮았는지 재미로 붙인 숫자예요.</p><details><summary>내가 고른 답 보기</summary><p id="result-path"></p></details></div></div><div class="result-actions"><button class="secondary" id="retry">다시 해 볼래</button><button class="primary" onclick="goMain()">친구들 보러 가기 ♡</button></div></section>
+    </main>
+    <footer><a class="footer-logo" href="#" onclick="goMain();return false">twin-log ♡</a><span>다예 · 시유 · 유나 · 리나 · 미애 · 지애</span><span>made of friendship.</span></footer>
+  </div>
+  <div class="taskbar"><span class="taskbar-start"><svg aria-hidden="true"><use href="#i-heart"/></svg> start</span><span class="taskbar-tab">♡ twin-log / 우리끼리 홈페이지</span><span class="taskbar-right">friends online <span aria-hidden="true">✧</span></span></div>
+</body>
+</html>
