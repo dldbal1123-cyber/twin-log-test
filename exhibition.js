@@ -59,6 +59,7 @@ const pairIntro = document.querySelector('#pair-intro');
 const pairsTitle = document.querySelector('#pairs-title');
 const villageLink = document.querySelector('#village-link');
 const pairsLink = document.querySelector('#pairs-link');
+const pageNumber = document.querySelector('#page-number');
 const conversation = document.querySelector('#conversation');
 const chatHeader = conversation.querySelector('.scene-top');
 const bagImage = packing.querySelector('.bag img');
@@ -94,6 +95,9 @@ function showScene(scene, heading) {
   const returnToPacking = scene === packing && packing.hidden;
   for (const section of [packing, pairIntro, conversation, result]) {
     section.hidden = section !== scene;
+  }
+  if (pageNumber.textContent !== scene.dataset.page) {
+    pageNumber.textContent = scene.dataset.page;
   }
   if (returnToPacking && !reduceMotion.matches) {
     packing.animate([{ opacity: 0 }, { opacity: 1 }], {

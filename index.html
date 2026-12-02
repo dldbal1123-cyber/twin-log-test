@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f7f2e8">
   <meta name="description" content="친구 가방에 소품을 넣고, 나와 닮은 TWIN-LOG 캐릭터를 만나 보세요.">
   <title>TWIN-LOG 〈블루 아워의 우정 마을〉</title>
-  <link rel="stylesheet" href="exhibition.css?v=paper-title-tilt">
-  <script src="exhibition.js?v=print-chat-reply" defer></script>
+  <link rel="stylesheet" href="exhibition.css?v=folio">
+  <script src="exhibition.js?v=folio" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -18,8 +18,8 @@
     </nav>
   </header>
   <main>
-    <section id="packing" class="packing" aria-labelledby="packing-title">
-      <div class="binding" aria-hidden="true"><i></i><i></i><i></i></div>
+    <section id="packing" class="packing" data-page="01" aria-labelledby="packing-title">
+      <div class="village-margin" aria-hidden="true"></div>
       <div class="packing-hero">
         <div class="packing-heading">
           <h1 id="packing-title" tabindex="-1">친구 가방에 <span class="question-end"><em class="title-emphasis">딱 하나</em> 넣어준다면?</span></h1>
@@ -32,7 +32,7 @@
         <div id="items" class="items" role="group" aria-labelledby="packing-guide"></div>
       </div>
     </section>
-    <section id="pair-intro" class="pair-intro" aria-labelledby="pairs-title" hidden>
+    <section id="pair-intro" class="pair-intro" data-page="02" aria-labelledby="pairs-title" hidden>
       <h1 id="pairs-title" tabindex="-1">서로 다른 우리가 친구가 되는 방식</h1>
       <div class="pair-grid">
         <article class="pair-card" data-pair="A">
@@ -65,7 +65,7 @@
       </div>
       <a class="return-village" href="./" data-route>마을로 돌아가기</a>
     </section>
-    <section id="conversation" class="scene chat" aria-labelledby="chat-title" hidden>
+    <section id="conversation" class="scene chat" data-page="03" aria-labelledby="chat-title" hidden>
       <div class="scene-top">
         <span id="chat-title" class="chat-heading"><span class="chat-mark" aria-hidden="true"></span>친구의 쪽지</span>
         <span id="chat-progress" aria-label="질문 진행"></span>
@@ -108,7 +108,7 @@
         </div>
       </div>
     </section>
-    <section id="result" class="scene result" aria-labelledby="result-title" hidden>
+    <section id="result" class="scene result" data-page="04" aria-labelledby="result-title" hidden>
       <div class="scene-top"><span>나와 닮은 캐릭터</span><span aria-hidden="true">✦</span></div>
       <div class="result-content">
         <div class="portrait"><img id="portrait" alt=""></div>
@@ -126,6 +126,10 @@
       </div>
     </section>
   </main>
-  <footer class="credits"><span>〈블루 아워의 우정 마을〉</span><span>디지털만화영상 졸업작품</span></footer>
+  <footer class="credits">
+    <span>〈블루 아워의 우정 마을〉</span>
+    <span class="folio"><span id="page-number">01</span><span class="sr-only">쪽</span></span>
+    <span>디지털만화영상 졸업작품</span>
+  </footer>
 </body>
 </html>
