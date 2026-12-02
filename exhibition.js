@@ -61,7 +61,6 @@ const villageLink = document.querySelector('#village-link');
 const pairsLink = document.querySelector('#pairs-link');
 const pageNumber = document.querySelector('#page-number');
 const conversation = document.querySelector('#conversation');
-const chatHeader = conversation.querySelector('.scene-top');
 const bagImage = packing.querySelector('.bag img');
 const result = document.querySelector('#result');
 const itemsList = document.querySelector('#items');
@@ -88,13 +87,14 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let phase = 'packing';
 let runId = 0;
 let idleTimer;
+let packingMotion;
 let questionIndex = 0;
 let secondOptionVotes = 0;
 
-function showScene(scene, heading) {
+function showScene(scene, heading, outgoing = null) {
   const returnToPacking = scene === packing && packing.hidden;
   for (const section of [packing, pairIntro, conversation, result]) {
-    section.hidden = section !== scene;
+    section.hidden = section !== scene && section !== outgoing;
   }
   if (pageNumber.textContent !== scene.dataset.page) {
     pageNumber.textContent = scene.dataset.page;
@@ -106,10 +106,10 @@ function showScene(scene, heading) {
     });
   }
   heading.focus({ preventScroll: true });
-  window.scrollTo(0, 0);
+  if (!outgoing) window.scrollTo(0, 0);
 }
 
-function packItem(button, item, updateHistory = true) {
+async function packItem(button, item, updateHistory = true) {
   if (phase !== 'packing') return;
   const pair = pairs[item.pair];
   if (updateHistory) {
@@ -122,27 +122,72 @@ function packItem(button, item, updateHistory = true) {
   chatPairLabel.textContent = `PAIR ${item.pair}`;
   chatItemArt.src = button.querySelector('img').src;
   chatItemLabel.textContent = item.label;
-  showQuestion(pair);
-  if (updateHistory && !reduceMotion.matches) {
-    showPackFeedback(button);
+  if (!updateHistory || reduceMotion.matches) {
+    showQuestion(pair);
+    return;
   }
+
+  phase = 'packing-item';
+  const motion = startPackingMotion(button);
+  await new Promise(resolve => setTimeout(resolve, 325));
+  if (packingMotion !== motion) return;
+
+  showQuestion(pair, packing);
+  motion.animations.push(
+    packing.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 195, easing: 'ease-out', fill: 'forwards',
+    }),
+    conversation.animate([
+      { opacity: 0, transform: 'translateY(6px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ], { delay: 42, duration: 175, easing: 'ease-out', fill: 'both' }),
+  );
+  await Promise.allSettled(motion.animations.map(animation => animation.finished));
+  if (packingMotion !== motion) return;
+
+  packing.hidden = true;
+  clearPackingMotion();
+  window.scrollTo(0, 0);
 }
 
-function showPackFeedback(button) {
-  const feedback = document.createElement('span');
-  feedback.className = 'pack-feedback';
-  feedback.dataset.item = button.dataset.item;
-  feedback.setAttribute('aria-hidden', 'true');
-  const bag = bagImage.cloneNode();
-  const icon = button.querySelector('img').cloneNode();
-  icon.className = 'pack-feedback-item';
-  feedback.append(bag, icon);
-  feedback.addEventListener('animationend', () => feedback.remove(), { once: true });
-  feedback.addEventListener('animationcancel', () => feedback.remove(), { once: true });
-  chatHeader.append(feedback);
+function startPackingMotion(button) {
+  const image = button.querySelector('img');
+  const source = image.getBoundingClientRect();
+  const bag = bagImage.getBoundingClientRect();
+  const flight = image.cloneNode();
+  flight.className = 'flying-item';
+  flight.setAttribute('aria-hidden', 'true');
+  Object.assign(flight.style, {
+    left: `${source.left}px`,
+    top: `${source.top}px`,
+    width: `${source.width}px`,
+    height: `${source.height}px`,
+  });
+  document.body.append(flight);
+  button.classList.add('is-packing');
+  packing.setAttribute('inert', '');
+  const x = bag.left + bag.width * .48 - (source.left + source.width / 2);
+  const y = bag.top + bag.height * .46 - (source.top + source.height / 2);
+  const travel = flight.animate([
+    { transform: 'translate(0, 0) scale(1)', opacity: 1, easing: 'ease-out' },
+    { transform: `translate(${x * .62}px, ${y * .66 - 24}px) rotate(-12deg) scale(.86)`, offset: .61 },
+    { transform: `translate(${x}px, ${y - 8}px) rotate(-5deg) scale(.47)`, opacity: 1, offset: .81 },
+    { transform: `translate(${x}px, ${y + 14}px) scale(.17)`, opacity: 0 },
+  ], { duration: 435, fill: 'forwards' });
+  packingMotion = { button, flight, animations: [travel] };
+  return packingMotion;
 }
 
-function showQuestion(pair) {
+function clearPackingMotion() {
+  if (!packingMotion) return;
+  for (const animation of packingMotion.animations) animation.cancel();
+  packingMotion.flight.remove();
+  packingMotion.button.classList.remove('is-packing');
+  packing.removeAttribute('inert');
+  packingMotion = null;
+}
+
+function showQuestion(pair, outgoing = null) {
   const question = questionIndex === 0
     ? { message: pair.message, options: pair.replies.map(reply => reply.text) }
     : pair.followUps[questionIndex - 1];
@@ -162,7 +207,7 @@ function showQuestion(pair) {
     repliesList.append(answer);
   }
   phase = 'chat';
-  showScene(conversation, friendMessage);
+  showScene(conversation, friendMessage, outgoing);
   chatThread.scrollTop = chatThread.scrollHeight;
   if (questionIndex > 0 && !reduceMotion.matches) {
     friendMessage.animate([
@@ -258,7 +303,7 @@ for (const item of items) {
 function clearExperience() {
   clearTimeout(idleTimer);
   runId += 1;
-  chatHeader.querySelector('.pack-feedback')?.remove();
+  clearPackingMotion();
   chatHistory.replaceChildren();
   phase = 'packing';
   questionIndex = 0;

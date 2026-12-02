@@ -122,7 +122,9 @@ h1:focus, h2:focus { outline: none; }
 .folio { color: var(--ink); font-size: .75rem; font-variant-numeric: tabular-nums; letter-spacing: .14em; }
 
 main { flex: 1; display: grid; place-items: center; padding: 32px var(--edge) 36px; }
+main > section { grid-area: 1 / 1; }
 .packing { width: min(100%, 1040px); }
+.packing[inert] { z-index: 1; pointer-events: none; }
 .packing-hero { display: grid; justify-items: center; gap: clamp(16px, 3.4vh, 36px); }
 .packing-heading { text-align: center; }
 .packing h1 {
@@ -230,6 +232,8 @@ main { flex: 1; display: grid; place-items: center; padding: 32px var(--edge) 36
   transition: opacity .13s ease, transform .13s ease;
 }
 .item img { display: block; width: 100%; height: auto; image-rendering: pixelated; transition: transform .15s ease; }
+.item.is-packing img { visibility: hidden; }
+.flying-item { position: fixed; z-index: 2; pointer-events: none; image-rendering: pixelated; }
 .item:focus-visible { outline-color: var(--item-ink); outline-offset: -2px; }
 .item:focus-visible .item-icon::after { opacity: 1; transform: scaleX(1); }
 .item:focus-visible img { transform: translateY(-4px); }
@@ -539,48 +543,6 @@ main { flex: 1; display: grid; place-items: center; padding: 32px var(--edge) 36
 .chat[data-theme="rose"] .incoming, .chat[data-theme="rose"] .outgoing { border-radius: 18px; }
 .chat[data-theme="rose"] .outgoing { background: linear-gradient(120deg, #f4e3e7, #eee5ef); }
 .chat[data-theme="rose"] .replies button { border-radius: 16px; }
-
-.pack-feedback {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: block;
-  width: 56px;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  animation: pack-feedback .45s ease both;
-}
-.pack-feedback > img:first-child { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-.pack-feedback::after {
-  content: '';
-  position: absolute;
-  inset: auto 42% 0;
-  height: 2px;
-  background: var(--item-ink);
-  animation: pack-imprint .45s ease both;
-}
-.pack-feedback-item {
-  position: absolute;
-  top: 30%;
-  left: 50%;
-  width: 19px;
-  height: 19px;
-  image-rendering: pixelated;
-  animation: pack-drop .45s ease-in both;
-}
-@keyframes pack-feedback {
-  0%, 68% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes pack-drop {
-  0% { transform: translate(-50%, -12px); }
-  45% { opacity: 1; }
-  66%, 100% { transform: translate(-50%, 4px) scale(.42); opacity: 0; }
-}
-@keyframes pack-imprint {
-  0%, 55% { opacity: 0; transform: scaleX(.5); }
-  76%, 100% { opacity: 1; transform: scaleX(1); }
-}
 
 .result { width: min(100%, 920px); }
 .result-content {
