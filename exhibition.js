@@ -11,8 +11,20 @@ const pairs = {
       { message: '다음엔 이렇게 오래 못 보지 말자.', options: ['좋아. 우리 다음 만남도 지금 정해둘까?', '응. 전에 같이 보자고 했던 영화도 아직 기억해.'] },
     ],
     replies: [
-      { text: '그럼 이번 주에 볼까? 내가 연락할게.', name: '다예', title: '다예를 닮았어요.', description: '보고 싶다는 말을 먼저 날짜와 약속으로 바꾸는 편이에요.', portrait: 'daye.webp' },
-      { text: '전에 가고 싶다던 그 카페, 기억나. 거기 갈까?', name: '세나', title: '세나를 닮았어요.', description: '친구가 무심코 한 말을 기억해 뒀다가 꺼내는 편이에요.', portrait: 'sena.webp' },
+      {
+        text: '그럼 이번 주에 볼까? 내가 연락할게.', name: '다예', title: '다예를 닮았어요.',
+        description: '보고 싶다는 말을 먼저 날짜와 약속으로 바꾸는 편이에요.',
+        friendBehavior: '다예는 친구에게 먼저 말을 걸고, 같이 할 일을 제안해요.',
+        friendQuestion: '아직 어색할 때 먼저 말을 걸어준 친구가 있나요?',
+        portrait: 'daye.webp', stamp: 'stamps/daye.png',
+      },
+      {
+        text: '전에 가고 싶다던 그 카페, 기억나. 거기 갈까?', name: '세나', title: '세나를 닮았어요.',
+        description: '친구가 무심코 한 말을 기억해 뒀다가 꺼내는 편이에요.',
+        friendBehavior: '세나는 친구가 무심코 한 말도 기억해뒀다가, 필요한 날에 슬쩍 챙겨줘요.',
+        friendQuestion: '내가 무심코 한 말을 기억해줘서 고마웠던 친구가 있나요?',
+        portrait: 'sena.webp', stamp: 'stamps/sena.png',
+      },
     ],
   },
   B: {
@@ -24,8 +36,20 @@ const pairs = {
       { message: '공연 끝나면 뭐 할까?', options: ['막차 시간 먼저 보고, 남는 시간에 뭐 할지 정하자.', '저 골목에 불 켜진 가게 있던데, 같이 가볼래?'] },
     ],
     replies: [
-      { text: '잠깐, 몇 시에 시작하는지 볼게!', name: '유나', title: '유나를 닮았어요.', description: '함께 즐길 순간을 놓치지 않게 시작 시간을 먼저 챙기는 편이에요.', portrait: 'yuna.webp' },
-      { text: '들린다! 일단 가까이 가보자.', name: '리나', title: '리나를 닮았어요.', description: '재밌는 소리가 들리면 친구와 한발 먼저 다가가는 편이에요.', portrait: 'rina.webp' },
+      {
+        text: '잠깐, 몇 시에 시작하는지 볼게!', name: '유나', title: '유나를 닮았어요.',
+        description: '함께 즐길 순간을 놓치지 않게 시작 시간을 먼저 챙기는 편이에요.',
+        friendBehavior: '유나는 친구가 불안해하면 뭐가 걱정되는지 하나씩 같이 살펴봐요.',
+        friendQuestion: '막막할 때 뭐부터 하면 좋을지 같이 정리해준 친구가 있나요?',
+        portrait: 'yuna.webp', stamp: 'stamps/yuna.png',
+      },
+      {
+        text: '들린다! 일단 가까이 가보자.', name: '리나', title: '리나를 닮았어요.',
+        description: '재밌는 소리가 들리면 친구와 한발 먼저 다가가는 편이에요.',
+        friendBehavior: '리나는 친구가 망설일 때 “일단 같이 해보자” 하고 가볍게 손을 내밀어요.',
+        friendQuestion: '망설이던 일을 ‘같이 해보자’며 먼저 손 내민 친구가 있나요?',
+        portrait: 'rina.webp', stamp: 'stamps/rina.png',
+      },
     ],
   },
   C: {
@@ -37,15 +61,27 @@ const pairs = {
       { message: '벌써 정류장이네. 다음에 또 걸을까?', options: ['좋아! 다음엔 내가 새로 생긴 데 데려가 줄게.', '응. 다음에도 가로등 켜질 때쯤 만나자.'] },
     ],
     replies: [
-      { text: '좋아. 나 아까부터 너한테 할 얘기 있었어!', name: '리아', title: '리아를 닮았어요.', description: '친구와 조금 더 걸으며 아껴 둔 이야기를 꺼내는 편이에요.', portrait: 'lia.webp' },
-      { text: '응. 잠깐 뒤돌아봐, 지금 빛이 딱 예뻐.', name: '서우', title: '서우를 닮았어요.', description: '평범한 귀갓길에도 친구에게 닿은 예쁜 빛을 알아보는 편이에요.', portrait: 'seowoo.webp' },
+      {
+        text: '좋아. 나 아까부터 너한테 할 얘기 있었어!', name: '리아', title: '리아를 닮았어요.',
+        description: '친구와 조금 더 걸으며 아껴 둔 이야기를 꺼내는 편이에요.',
+        friendBehavior: '리아는 사소한 일도 친구에게 들려주고 싶어 해요.',
+        friendQuestion: '별일도 아닌데 제일 먼저 얘기해주고 싶은 친구가 있나요?',
+        portrait: 'lia.webp', stamp: 'stamps/lia.png',
+      },
+      {
+        text: '응. 잠깐 뒤돌아봐, 지금 빛이 딱 예뻐.', name: '서우', title: '서우를 닮았어요.',
+        description: '평범한 귀갓길에도 친구에게 닿은 예쁜 빛을 알아보는 편이에요.',
+        friendBehavior: '서우는 친구의 이야기를 가만히 듣고, 작은 표정 변화도 잘 알아차려요.',
+        friendQuestion: '내가 괜찮다고 했는데도 한 번 더 물어봐 준 친구가 있나요?',
+        portrait: 'seowoo.webp', stamp: 'stamps/seowoo.png',
+      },
     ],
   },
 };
 
 const items = [
   { id: 'alarm', label: '알람시계', pair: 'A' },
-  { id: 'coffee', label: '식은 커피잔', pair: 'A' },
+  { id: 'coffee', label: '커피', pair: 'A' },
   { id: 'diary', label: '다이어리', pair: 'B' },
   { id: 'earphones', label: '이어폰', pair: 'B' },
   { id: 'lipstick', label: '립스틱', pair: 'C' },
@@ -61,8 +97,12 @@ const villageLink = document.querySelector('#village-link');
 const pairsLink = document.querySelector('#pairs-link');
 const pageNumber = document.querySelector('#page-number');
 const conversation = document.querySelector('#conversation');
+const chatBody = conversation.querySelector('.chat-body');
 const bagImage = packing.querySelector('.bag img');
+const resultInterlude = document.querySelector('#result-interlude');
+const interludeTitle = document.querySelector('#interlude-title');
 const result = document.querySelector('#result');
+const scenes = [packing, pairIntro, conversation, resultInterlude, result];
 const itemsList = document.querySelector('#items');
 const repliesList = document.querySelector('#replies');
 const chatProgress = document.querySelector('#chat-progress');
@@ -79,39 +119,75 @@ const sentMessage = document.querySelector('#sent-message');
 const typingMessage = document.querySelector('#typing-message');
 const replyStatus = document.querySelector('#reply-status');
 const resultTitle = document.querySelector('#result-title');
+const resultDescription = document.querySelector('#description');
+const friendBehavior = document.querySelector('#friend-behavior');
+const friendQuestion = document.querySelector('#friend-question');
 const bookInstruction = document.querySelector('#book-instruction');
 const portrait = document.querySelector('#portrait');
 const stampArt = document.querySelector('#stamp-art');
-const stampSymbol = document.querySelector('#stamp-symbol');
+const stampInstruction = document.querySelector('#stamp-instruction');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const preparedImages = new Map();
 let phase = 'packing';
 let runId = 0;
 let idleTimer;
 let packingMotion;
+let sceneEntrance;
+let sceneExit;
 let questionIndex = 0;
 let secondOptionVotes = 0;
 
-function showScene(scene, heading, outgoing = null) {
-  const returnToPacking = scene === packing && packing.hidden;
-  for (const section of [packing, pairIntro, conversation, result]) {
-    section.hidden = section !== scene && section !== outgoing;
+function showScene(scene, heading) {
+  const entering = scene.hidden;
+  sceneExit?.cancel();
+  sceneExit = null;
+  for (const section of scenes) {
+    section.hidden = section !== scene;
   }
   if (pageNumber.textContent !== scene.dataset.page) {
     pageNumber.textContent = scene.dataset.page;
   }
-  if (returnToPacking && !reduceMotion.matches) {
-    packing.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 180,
-      easing: 'ease-out',
-    });
+  if (entering && !reduceMotion.matches && scene !== result) {
+    sceneEntrance?.cancel();
+    sceneEntrance = fadeContent(scene);
   }
   heading.focus({ preventScroll: true });
-  if (!outgoing) window.scrollTo(0, 0);
+  if (entering || scene === packing) window.scrollTo(0, 0);
+}
+
+function fadeContent(element) {
+  return element.animate([{ opacity: 0 }, { opacity: 1 }], {
+    duration: 240, easing: 'ease-out',
+  });
+}
+
+function fadeOut(element) {
+  if (reduceMotion.matches) return Promise.resolve();
+  const opacity = getComputedStyle(element).opacity;
+  sceneEntrance?.cancel();
+  sceneExit?.cancel();
+  sceneExit = element.animate([{ opacity }, { opacity: 0 }], {
+    duration: 190, easing: 'ease-in-out', fill: 'forwards',
+  });
+  return sceneExit.finished.catch(() => {});
+}
+
+function prepareImage(path) {
+  if (preparedImages.has(path)) return;
+  const image = new Image();
+  image.src = path;
+  preparedImages.set(path, image);
+  image.decode?.().catch(() => {});
 }
 
 async function packItem(button, item, updateHistory = true) {
   if (phase !== 'packing') return;
   const pair = pairs[item.pair];
+  for (const reply of pair.replies) {
+    prepareImage(assetRoot + reply.portrait);
+    prepareImage(assetRoot + reply.stamp);
+  }
+  prepareImage(result.querySelector('.stamp-card-preview img').getAttribute('src'));
   if (updateHistory) {
     history.pushState(null, '', `#scene-${item.id}`);
   }
@@ -129,25 +205,13 @@ async function packItem(button, item, updateHistory = true) {
 
   phase = 'packing-item';
   const motion = startPackingMotion(button);
-  await new Promise(resolve => setTimeout(resolve, 325));
+  await motion.travel.finished.catch(() => {});
+  if (packingMotion !== motion) return;
+  await fadeOut(packing);
   if (packingMotion !== motion) return;
 
-  showQuestion(pair, packing);
-  motion.animations.push(
-    packing.animate([{ opacity: 1 }, { opacity: 0 }], {
-      duration: 195, easing: 'ease-out', fill: 'forwards',
-    }),
-    conversation.animate([
-      { opacity: 0, transform: 'translateY(6px)' },
-      { opacity: 1, transform: 'translateY(0)' },
-    ], { delay: 42, duration: 175, easing: 'ease-out', fill: 'both' }),
-  );
-  await Promise.allSettled(motion.animations.map(animation => animation.finished));
-  if (packingMotion !== motion) return;
-
-  packing.hidden = true;
+  showQuestion(pair);
   clearPackingMotion();
-  window.scrollTo(0, 0);
 }
 
 function startPackingMotion(button) {
@@ -173,21 +237,21 @@ function startPackingMotion(button) {
     { transform: `translate(${x * .62}px, ${y * .66 - 24}px) rotate(-12deg) scale(.86)`, offset: .61 },
     { transform: `translate(${x}px, ${y - 8}px) rotate(-5deg) scale(.47)`, opacity: 1, offset: .81 },
     { transform: `translate(${x}px, ${y + 14}px) scale(.17)`, opacity: 0 },
-  ], { duration: 435, fill: 'forwards' });
-  packingMotion = { button, flight, animations: [travel] };
+  ], { duration: 400, fill: 'forwards' });
+  packingMotion = { button, flight, travel };
   return packingMotion;
 }
 
 function clearPackingMotion() {
   if (!packingMotion) return;
-  for (const animation of packingMotion.animations) animation.cancel();
+  packingMotion.travel.cancel();
   packingMotion.flight.remove();
   packingMotion.button.classList.remove('is-packing');
   packing.removeAttribute('inert');
   packingMotion = null;
 }
 
-function showQuestion(pair, outgoing = null) {
+function showQuestion(pair) {
   const question = questionIndex === 0
     ? { message: pair.message, options: pair.replies.map(reply => reply.text) }
     : pair.followUps[questionIndex - 1];
@@ -203,27 +267,25 @@ function showQuestion(pair, outgoing = null) {
     const answer = document.createElement('button');
     answer.type = 'button';
     answer.textContent = option;
-    answer.addEventListener('click', () => sendReply(pair, index, option));
+    answer.addEventListener('click', () => sendReply(pair, index, option, answer));
     repliesList.append(answer);
   }
   phase = 'chat';
-  showScene(conversation, friendMessage, outgoing);
+  showScene(conversation, friendMessage);
   chatThread.scrollTop = chatThread.scrollHeight;
   if (questionIndex > 0 && !reduceMotion.matches) {
-    friendMessage.animate([
-      { opacity: 0, transform: 'translateY(5px)' },
-      { opacity: 1, transform: 'translateY(0)' },
-    ], { duration: 260, easing: 'ease-out' });
+    sceneEntrance = fadeContent(chatBody);
   }
 }
 
-async function sendReply(pair, index, option) {
+async function sendReply(pair, index, option, answer) {
   if (phase !== 'chat') return;
   phase = 'sending';
   const currentRun = runId;
   const hasReply = questionIndex < pair.followUps.length;
   const playsMotion = !reduceMotion.matches;
   secondOptionVotes += index;
+  answer.classList.add('is-chosen');
   sentMessage.textContent = option;
   myMessage.hidden = false;
   typingMessage.hidden = !hasReply || !playsMotion;
@@ -231,7 +293,9 @@ async function sendReply(pair, index, option) {
   repliesList.setAttribute('inert', '');
   chatThread.scrollTop = chatThread.scrollHeight;
   if (playsMotion) {
-    await new Promise(resolve => setTimeout(resolve, hasReply ? 760 : 520));
+    await new Promise(resolve => setTimeout(resolve, hasReply ? 570 : 140));
+    if (currentRun !== runId) return;
+    await fadeOut(hasReply ? chatBody : conversation);
   }
 
   if (currentRun !== runId) return;
@@ -242,7 +306,16 @@ async function sendReply(pair, index, option) {
     return;
   }
 
-  showResult(pair, pair.replies[secondOptionVotes >= 2 ? 1 : 0]);
+  const reply = pair.replies[secondOptionVotes >= 2 ? 1 : 0];
+  if (!reduceMotion.matches) {
+    phase = 'revealing';
+    showScene(resultInterlude, interludeTitle);
+    await new Promise(resolve => setTimeout(resolve, 540));
+    if (currentRun !== runId) return;
+    await fadeOut(resultInterlude);
+    if (currentRun !== runId) return;
+  }
+  showResult(pair, reply);
 }
 
 function archiveExchange() {
@@ -265,16 +338,14 @@ function showResult(pair, reply) {
   result.dataset.theme = pair.theme;
   portrait.src = assetRoot + reply.portrait;
   portrait.alt = `${reply.name} 전신 원화`;
-  stampArt.hidden = !reply.stamp;
-  stampSymbol.hidden = Boolean(reply.stamp);
-  if (reply.stamp) {
-    stampArt.src = assetRoot + reply.stamp;
-    stampArt.alt = `${reply.name} 도장 도안`;
-  }
+  stampArt.src = assetRoot + reply.stamp;
+  stampArt.alt = `${reply.name} 도장 도안`;
   resultTitle.textContent = reply.title;
-  document.querySelector('#description').textContent = reply.description;
+  resultDescription.textContent = reply.description;
+  friendBehavior.textContent = reply.friendBehavior;
+  friendQuestion.textContent = reply.friendQuestion;
   bookInstruction.textContent = `${reply.name}의 이야기가 궁금하시다면 왼쪽의 ${pair.book}를 펼쳐 보세요.`;
-  document.querySelector('#stamp-instruction').textContent = `옆 체험존에서 ${reply.name} 도장을 찍어 보세요.`;
+  stampInstruction.textContent = `${reply.name} 도장`;
   phase = 'result';
   showScene(result, resultTitle);
 }
@@ -304,6 +375,9 @@ function clearExperience() {
   clearTimeout(idleTimer);
   runId += 1;
   clearPackingMotion();
+  sceneEntrance?.cancel();
+  sceneExit?.cancel();
+  sceneExit = null;
   chatHistory.replaceChildren();
   phase = 'packing';
   questionIndex = 0;
@@ -317,9 +391,11 @@ function clearExperience() {
   sentMessage.textContent = '';
   replyStatus.textContent = '';
   resultTitle.textContent = '';
-  document.querySelector('#description').textContent = '';
+  resultDescription.textContent = '';
+  friendBehavior.textContent = '';
+  friendQuestion.textContent = '';
   bookInstruction.textContent = '';
-  document.querySelector('#stamp-instruction').textContent = '';
+  stampInstruction.textContent = '';
   portrait.removeAttribute('src');
   stampArt.removeAttribute('src');
 }
@@ -357,10 +433,23 @@ function showRoute({ focus = true } = {}) {
 }
 
 function changeRoute(hash, replace = false) {
-  if (location.hash !== hash) {
-    history[replace ? 'replaceState' : 'pushState'](null, '', hash || location.pathname + location.search);
-  }
+  if (location.hash === hash) return;
+  history[replace ? 'replaceState' : 'pushState'](null, '', hash || location.pathname + location.search);
+  transitionRoute();
+}
+
+async function transitionRoute() {
+  const currentRun = ++runId;
+  phase = 'navigating';
+  clearTimeout(idleTimer);
+  clearPackingMotion();
+  const currentScene = scenes.find(scene => !scene.hidden);
+  if (currentScene && !reduceMotion.matches) await fadeOut(currentScene);
+  if (currentRun !== runId) return;
   showRoute();
+  if (currentScene && !currentScene.hidden && !reduceMotion.matches) {
+    sceneEntrance = fadeContent(currentScene);
+  }
 }
 
 function resetExperience() {
@@ -382,5 +471,5 @@ document.addEventListener('click', event => {
   }
   armIdleTimer();
 });
-window.addEventListener('popstate', () => showRoute());
+window.addEventListener('popstate', transitionRoute);
 showRoute({ focus: Boolean(location.hash) });

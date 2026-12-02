@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f7f2e8">
   <meta name="description" content="친구 가방에 소품을 넣고, 나와 닮은 TWIN-LOG 캐릭터를 만나 보세요.">
   <title>TWIN-LOG 〈블루 아워의 우정 마을〉</title>
-  <link rel="stylesheet" href="exhibition.css?v=pair-heading">
-  <script src="exhibition.js?v=packing-flight" defer></script>
+  <link rel="stylesheet" href="exhibition.css?v=page-fades">
+  <script src="exhibition.js?v=page-fades" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -107,19 +107,45 @@
         </div>
       </div>
     </section>
+    <section id="result-interlude" class="result-interlude" data-page="03" aria-labelledby="interlude-title" hidden>
+      <div class="bag"><img src="assets/exhibition/print/bag-satchel.png" alt="" width="342" height="240"></div>
+      <h2 id="interlude-title" tabindex="-1">어떤 친구가 떠오르나요?</h2>
+    </section>
     <section id="result" class="scene result" data-page="04" aria-labelledby="result-title" hidden>
       <div class="scene-top"><span>나와 닮은 캐릭터</span><span aria-hidden="true">✦</span></div>
       <div class="result-content">
-        <div class="portrait"><img id="portrait" alt=""></div>
-        <div class="result-copy">
-          <h2 id="result-title" tabindex="-1"></h2>
-          <p id="description"></p>
-          <p class="book-guide"><span class="book-symbol" aria-hidden="true"></span> <span id="book-instruction"></span></p>
-          <div class="stamp">
-            <img id="stamp-art" alt="" hidden>
-            <span id="stamp-symbol" aria-hidden="true">✦</span>
-            <p id="stamp-instruction"></p>
+        <div class="result-identity">
+          <div class="portrait"><img id="portrait" alt=""></div>
+          <div class="result-summary">
+            <h2 id="result-title" tabindex="-1"></h2>
+            <p id="description"></p>
           </div>
+        </div>
+        <section id="friend-reflection" class="friend-reflection" aria-labelledby="friend-question">
+          <div class="friend-reflection-copy">
+            <h3 id="friend-question"></h3>
+            <p id="friend-writing">지금 떠오른 친구가 있다면, 전시 테이블에 있는 카드의 ‘<strong>생각나는 친구</strong>’ 칸에 이름이나 별명을 적어보세요.</p>
+            <p id="friend-behavior"></p>
+          </div>
+          <div class="stamp-guide-column">
+            <section id="stamp-guide" class="stamp-guide" aria-labelledby="stamp-guide-title">
+              <h4 id="stamp-guide-title">이 도장을 찍어주세요!</h4>
+              <p id="stamp-directions">‘<strong>나의 타입</strong>’ 칸에 화면에 나온 결과를 적고, 카드 <strong>오른쪽 우표 모양 칸</strong>에 이 도장을 찍어주세요.</p>
+            </section>
+            <div class="stamp-guide-visuals">
+              <figure class="stamp-example">
+                <img id="stamp-art" alt="" width="318" height="318">
+                <figcaption id="stamp-instruction"></figcaption>
+              </figure>
+              <figure class="stamp-card-preview">
+                <img src="assets/exhibition/stamps/friendship-card.png" alt="‘당신의 우정 타입은?’ 종이 카드. 왼쪽에는 나의 타입과 생각나는 친구를 적는 칸이 있고, 오른쪽에는 도장을 찍는 우표 모양 칸이 있어요." width="1800" height="1000" loading="lazy">
+                <span class="stamp-card-callout" aria-hidden="true">여기에 찍어요</span>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <div class="result-copy">
+          <p class="book-guide"><span class="book-symbol" aria-hidden="true"></span> <span id="book-instruction"></span></p>
           <button id="restart" type="button">처음으로</button>
         </div>
       </div>
