@@ -147,37 +147,6 @@ main > section { grid-area: 1 / 1; }
 .bag { width: min(100%, 440px, 52vh); }
 .bag img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 
-.village-margin {
-  --sky-crop: clamp(52px, 7vw, 100px);
-  position: fixed;
-  z-index: -1;
-  inset: auto 0 0;
-  height: clamp(120px, 27vh, 245px);
-  pointer-events: none;
-}
-.village-margin::before, .village-margin::after {
-  content: '';
-  position: absolute;
-  height: 100%;
-  width: min(44vw, 610px);
-  background: url('assets/exhibition/village.webp') no-repeat;
-  background-size: clamp(750px, 98vw, 1510px) auto;
-  filter: grayscale(.14) saturate(.68);
-  opacity: .43;
-}
-.village-margin::before {
-  left: 0;
-  background-position: left 0 bottom calc(-1 * var(--sky-crop));
-  -webkit-mask-image: radial-gradient(ellipse at left bottom, #000 6%, #0009 36%, transparent 72%);
-  mask-image: radial-gradient(ellipse at left bottom, #000 6%, #0009 36%, transparent 72%);
-}
-.village-margin::after {
-  right: 0;
-  background-position: right 0 bottom calc(-1 * var(--sky-crop));
-  -webkit-mask-image: radial-gradient(ellipse at right bottom, #000 6%, #0009 36%, transparent 72%);
-  mask-image: radial-gradient(ellipse at right bottom, #000 6%, #0009 36%, transparent 72%);
-}
-
 .shelf {
   width: min(100%, 930px);
   margin: clamp(24px, 4vh, 43px) auto 0;
@@ -605,8 +574,6 @@ main > section { grid-area: 1 / 1; }
   .packing-hero { gap: 18px; }
   .packing h1 { font-size: clamp(28px, 8.2vw, 48px); }
   .bag { width: min(83%, 316px); }
-  .village-margin { height: min(22vh, 165px); }
-  .village-margin::before, .village-margin::after { opacity: .36; }
   .shelf { margin-top: 24px; padding-top: 9px; }
   .packing-guide { margin-bottom: 7px; }
   .items { grid-template-columns: repeat(3, minmax(0, 1fr)); border: 0; }
