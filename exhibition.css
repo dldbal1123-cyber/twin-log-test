@@ -109,9 +109,11 @@ main { flex: 1; display: grid; place-items: center; padding: 32px var(--edge) 36
 }
 .question-end { display: inline-block; }
 .title-emphasis {
+  display: inline-block;
   color: #994934;
   font-style: normal;
   white-space: nowrap;
+  transform: translateY(-.025em) rotate(-4deg);
 }
 #packing-pair { margin: 8px 0 0; color: var(--soft-ink); font-weight: 700; }
 .bag { width: min(100%, 440px, 52vh); }
