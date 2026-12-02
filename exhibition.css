@@ -108,12 +108,9 @@ main { flex: 1; display: grid; place-items: center; padding: 32px var(--edge) 36
   word-break: keep-all;
 }
 .question-end { display: inline-block; }
-.pixel-type {
-  display: inline-block;
-  font: 400 .94em var(--pixel);
-  vertical-align: .005em;
-  -webkit-text-stroke: .018em currentColor;
-  letter-spacing: -.05em;
+.title-emphasis {
+  color: #994934;
+  font-style: normal;
   white-space: nowrap;
 }
 #packing-pair { margin: 8px 0 0; color: var(--soft-ink); font-weight: 700; }
