@@ -6,8 +6,11 @@
   <meta name="theme-color" content="#f7f2e8">
   <meta name="description" content="친구 가방에 소품을 넣고, 나와 닮은 TWIN-LOG 캐릭터를 만나 보세요.">
   <title>TWIN-LOG 〈블루 아워의 우정 마을〉</title>
-  <link rel="stylesheet" href="exhibition.css?v=page-fades">
-  <script src="exhibition.js?v=page-fades" defer></script>
+  <link rel="preload" href="assets/fonts/GalmuriMono9.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="exhibition.css?v=early-results">
+  <script src="exhibition-quiz.js?v=early-results" defer></script>
+  <script src="exhibition.js?v=early-results" defer></script>
+  <script src="exhibition-music.js?v=1" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -15,21 +18,21 @@
     <nav class="site-nav" aria-label="전시 메뉴">
       <a id="village-link" href="./" data-route aria-current="page">마을</a>
       <a id="pairs-link" href="#pairs" data-route>페어 소개</a>
+      <button id="music-toggle" type="button">음악 켜기</button>
     </nav>
+    <span id="music-status" class="sr-only" role="status"></span>
   </header>
   <main>
     <section id="packing" class="packing" data-page="01" aria-labelledby="packing-title">
       <div class="packing-hero">
         <div class="packing-heading">
-          <h1 id="packing-title" tabindex="-1">친구 가방에 <span class="question-end"><em class="title-emphasis">딱 하나</em> 넣어준다면?</span></h1>
+          <h1 id="packing-title" tabindex="-1">친구 가방에 <em class="title-emphasis">딱 하나</em> 넣어준다면?</h1>
+          <p id="packing-guide" class="packing-guide">물건 하나를 골라주세요</p>
           <p id="packing-pair" hidden></p>
         </div>
         <div class="bag"><img src="assets/exhibition/print/bag-satchel.png" alt="벽돌색 덮개와 별 장식이 달린 크림색 도트 가방" width="342" height="240"></div>
       </div>
-      <div class="shelf">
-        <p id="packing-guide" class="packing-guide">친구에게 주고 싶은 물건을 하나 골라봐!</p>
-        <div id="items" class="items" role="group" aria-labelledby="packing-guide"></div>
-      </div>
+      <div id="items" class="items" role="group" aria-labelledby="packing-guide"></div>
     </section>
     <section id="pair-intro" class="pair-intro" data-page="02" aria-labelledby="pairs-title" hidden>
       <h1 id="pairs-title" tabindex="-1">서로 다른 우리가 친구가 되는 방식</h1>
@@ -71,11 +74,6 @@
       </div>
       <div class="chat-layout">
         <aside class="chat-profile" aria-label="대화 정보">
-          <img id="chat-profile-art" class="chat-profile-art" alt="" width="104" height="104">
-          <div class="chat-identity">
-            <p id="chat-pair-name"></p>
-            <p id="chat-pair-label"></p>
-          </div>
           <div class="chat-keepsake">
             <img id="chat-item-art" alt="" width="28" height="28">
             <span id="chat-item-label"></span>
@@ -84,19 +82,19 @@
         <div class="chat-body">
           <div id="chat-thread" class="chat-thread" role="region" aria-label="대화 내용" tabindex="0">
             <ol id="chat-history" class="chat-history"></ol>
-            <div class="chat-message">
-              <span class="chat-sender">친구</span>
-              <h2 id="friend-message" class="incoming" tabindex="-1"></h2>
-            </div>
-            <div id="my-message" class="chat-message chat-message-mine" hidden>
-              <span class="chat-sender">나</span>
-              <p id="sent-message" class="outgoing"></p>
-            </div>
-            <div id="typing-message" class="chat-message" aria-hidden="true" hidden>
-              <span class="chat-sender">친구</span>
-              <div class="incoming typing-bubble"><i></i><i></i><i></i></div>
-            </div>
           </div>
+          <template id="chat-exchange-template">
+            <li class="chat-exchange">
+              <div class="chat-message">
+                <span class="chat-sender">친구</span>
+                <h2 class="incoming" tabindex="-1"></h2>
+              </div>
+              <div class="chat-message chat-message-mine" hidden>
+                <span class="chat-sender">나</span>
+                <p class="outgoing"></p>
+              </div>
+            </li>
+          </template>
           <div class="chat-actions">
             <div class="reply-heading">
               <span id="reply-label">답장 고르기</span>
@@ -107,52 +105,41 @@
         </div>
       </div>
     </section>
-    <section id="result-interlude" class="result-interlude" data-page="03" aria-labelledby="interlude-title" hidden>
-      <div class="bag"><img src="assets/exhibition/print/bag-satchel.png" alt="" width="342" height="240"></div>
-      <h2 id="interlude-title" tabindex="-1">어떤 친구가 떠오르나요?</h2>
-    </section>
     <section id="result" class="scene result" data-page="04" aria-labelledby="result-title" hidden>
-      <div class="scene-top"><span>나와 닮은 캐릭터</span><span aria-hidden="true">✦</span></div>
-      <div class="result-content">
-        <div class="result-identity">
-          <div class="portrait"><img id="portrait" alt=""></div>
-          <div class="result-summary">
-            <h2 id="result-title" tabindex="-1"></h2>
-            <p id="description"></p>
-          </div>
+      <div class="result-identity">
+        <div class="result-summary">
+          <p class="result-type-label">나의 우정 타입</p>
+          <h2 id="result-title" tabindex="-1"></h2>
+          <p id="result-type"></p>
+          <p id="description"></p>
         </div>
-        <section id="friend-reflection" class="friend-reflection" aria-labelledby="friend-question">
-          <div class="friend-reflection-copy">
-            <h3 id="friend-question"></h3>
-            <p id="friend-writing">지금 떠오른 친구가 있다면, 전시 테이블에 있는 카드의 ‘<strong>생각나는 친구</strong>’ 칸에 이름이나 별명을 적어보세요.</p>
-            <p id="friend-behavior"></p>
-          </div>
-          <div class="stamp-guide-column">
-            <section id="stamp-guide" class="stamp-guide" aria-labelledby="stamp-guide-title">
-              <h4 id="stamp-guide-title">이 도장을 찍어주세요!</h4>
-              <p id="stamp-directions">‘<strong>나의 타입</strong>’ 칸에 화면에 나온 결과를 적고, 카드 <strong>오른쪽 우표 모양 칸</strong>에 이 도장을 찍어주세요.</p>
-            </section>
-            <div class="stamp-guide-visuals">
-              <figure class="stamp-example">
-                <img id="stamp-art" alt="" width="318" height="318">
-                <figcaption id="stamp-instruction"></figcaption>
-              </figure>
-              <figure class="stamp-card-preview">
-                <img src="assets/exhibition/stamps/friendship-card.png" alt="‘당신의 우정 타입은?’ 종이 카드. 왼쪽에는 나의 타입과 생각나는 친구를 적는 칸이 있고, 오른쪽에는 도장을 찍는 우표 모양 칸이 있어요." width="1800" height="1000" loading="lazy">
-                <span class="stamp-card-callout" aria-hidden="true">여기에 찍어요</span>
-              </figure>
-            </div>
-          </div>
-        </section>
-        <div class="result-copy">
-          <p class="book-guide"><span class="book-symbol" aria-hidden="true"></span> <span id="book-instruction"></span></p>
-          <button id="restart" type="button">처음으로</button>
+        <div class="portrait"><img id="portrait" alt=""></div>
+      </div>
+      <section id="friend-reflection" class="friend-reflection" aria-labelledby="friend-question">
+        <h3 id="friend-question"></h3>
+        <p id="friend-writing">떠오른 친구가 있다면, 전시 카드의 ‘생각나는 친구’ 칸에 이름이나 별명을 적어보세요.</p>
+      </section>
+      <section id="stamp-guide" class="stamp-guide" aria-labelledby="stamp-guide-title">
+        <div>
+          <h3 id="stamp-guide-title">이 도장을 찍어주세요!</h3>
+          <p id="stamp-directions">카드의 ‘나의 타입’ 칸에 결과를 적고, 오른쪽 우표 모양 칸에 이 도장을 찍어주세요.</p>
         </div>
+        <figure class="stamp-example">
+          <img id="stamp-art" alt="" width="318" height="318">
+          <figcaption id="stamp-instruction"></figcaption>
+        </figure>
+        <figure class="stamp-card-preview">
+          <img src="assets/exhibition/stamps/friendship-card.png" alt="우정 타입 카드. 왼쪽에 이름을 적는 칸 두 개, 오른쪽에 도장을 찍는 우표 모양 칸이 있어요." width="1800" height="1000" fetchpriority="low">
+          <span class="stamp-card-arrow" aria-hidden="true"></span>
+        </figure>
+      </section>
+      <div class="result-copy">
+        <p class="book-guide"><span class="book-symbol" aria-hidden="true"></span> <span id="book-instruction"></span></p>
+        <button id="restart" type="button">처음으로</button>
       </div>
     </section>
   </main>
   <footer class="credits">
-    <span>〈블루 아워의 우정 마을〉</span>
     <span class="folio"><span id="page-number">01</span><span class="sr-only">쪽</span></span>
     <span>디지털만화영상 졸업작품</span>
   </footer>
